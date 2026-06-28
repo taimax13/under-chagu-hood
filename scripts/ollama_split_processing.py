@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Split-processing experiments for Ollama on constrained local hardware.
+"""Under Chagu Hood: split-processing experiments for constrained local AI.
 
 This is not tensor-parallel inference. Instead, it demonstrates a practical
 pattern for laptop/local setups:

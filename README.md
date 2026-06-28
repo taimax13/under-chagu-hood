@@ -1,14 +1,17 @@
-# Local GPU Orchestration Lab
+# Under Chagu Hood
 
-Experiments and proposals for running local LLM workloads on constrained GPU
-machines without pretending every GPU is the same kind of GPU.
+Resource management experiments for local AI systems.
+
+Under Chagu Hood is about the layer below the chat UI and above the raw kernels:
+the place where models, memory, queues, backends, and hardware limits become one
+practical system.
 
 The project has two tracks:
 
-- **Apple/Ollama orchestration:** scheduling, split processing, and model
-  residency tricks for one local GPU and unified memory.
-- **CUDA/Triton learning:** small kernels for machines that actually have an
-  NVIDIA/AMD backend suitable for Triton.
+- **Chagu resource management:** scheduling, split processing, model residency,
+  and single-GPU fairness for constrained local machines.
+- **Kernel literacy:** small CUDA/Triton examples for machines that actually
+  have a backend suitable for Triton.
 
 ## Why This Exists
 
@@ -23,6 +26,10 @@ math kernel anyway. The pain is usually:
 
 So this repo starts with the higher-ROI layer: a tiny broker in front of Ollama.
 
+Think of it as a small "under the hood" lab for Chagu-like local agents: when
+the machine cannot fit every model and run every job at once, the system needs
+policy, not hope.
+
 ## Contents
 
 ```text
@@ -35,6 +42,7 @@ triton/
   mod4_reductions_lab.py        Row sum, row max, normalize, softmax
 
 docs/
+  chagu_resource_management.md  Project frame and proposed roadmap
   gpu_broker_design.md          Broker concept and future work
   formula1_hardware_fit.md      Medium-style hardware-fit essay
   ollama_split_processing_notes.md
@@ -113,6 +121,11 @@ stack is Metal, MLX, llama.cpp, and ggml.
 
 Prototype. The broker is deliberately tiny and stdlib-only so it is easy to
 inspect, modify, and throw away. It is not an authenticated production proxy.
+
+The goal is not to claim one perfect scheduler. The goal is to create a small,
+testable place to try resource-management policies for local LLM workflows:
+priority, fairness, model pinning, same-model batching, context limits, and
+split local/remote execution.
 
 ## License
 

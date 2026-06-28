@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny priority broker for Ollama experiments on one constrained GPU.
+"""Under Chagu Hood: tiny priority broker for one constrained Ollama GPU.
 
 This is a scheduling-layer optimization, not a kernel optimization. It gives
 multiple local clients one controlled queue in front of one Ollama daemon.
