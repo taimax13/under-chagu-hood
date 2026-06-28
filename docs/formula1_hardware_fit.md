@@ -69,7 +69,8 @@ The broker does the unglamorous work that actually changes the experience:
 - batch same-model requests together
 - avoid loading a 32B model, unloading it, then immediately loading it again
 - keep one model warm when the next request needs the same model
-- reject, delay, or shrink requests that would cause memory pressure
+- reject, delay, or shrink requests that would cause memory pressure, for
+  example by lowering context or batch size
 
 The core policy can be tiny:
 
@@ -79,10 +80,11 @@ same_model_bonus = 0 if request.model == loaded_model else 1
 queue_key = (priority, same_model_bonus, request.sequence)
 ```
 
-Lower priority numbers run first. If two jobs have similar urgency, the broker
-prefers the one that uses the already-loaded model. That is not sophisticated
-distributed inference. It is just respecting the cost of moving tens of
-gigabytes around.
+The tuple is the policy: sort by priority first, use model affinity as the
+tiebreaker, then preserve arrival order. Lower priority numbers run first. If
+two jobs have similar urgency, the broker prefers the one that uses the
+already-loaded model. That is not sophisticated distributed inference. It is
+just respecting the cost of moving tens of gigabytes around.
 
 This is the "kernel for managing the GPU" people often imagine. It just lives
 one layer higher.
@@ -187,7 +189,7 @@ That is optimization.
 
 Not wishing the hardware were something else.
 
-## The Right Question
+## The Humility of Hardware
 
 If your goal is local coding assistance, a MacBook with Ollama can be excellent.
 
@@ -228,8 +230,6 @@ fallback.
 
 That is less glamorous than pretending every performance problem is a kernel
 problem. It is also much more useful.
-
-## The Humility of Hardware
 
 Software encourages the belief that everything is malleable. Add an abstraction.
 Install a package. Swap a backend. Use a better compiler. Quantize. Cache. Fuse.
