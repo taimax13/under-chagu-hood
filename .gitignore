@@ -7,3 +7,43 @@ venv/
 dist/
 build/
 *.egg-info/
+
+# Local experiment outputs and generated artifacts.
+outputs/
+runs/
+benchmarks/
+profiles/
+*.csv
+*.jsonl
+*.prof
+*.trace
+*.nsys-rep
+*.ncu-rep
+
+# Native/CUDA/Triton build products and caches.
+*.o
+*.so
+*.dylib
+*.ptx
+*.cubin
+*.fatbin
+.triton/
+.cache/
+
+# Secrets, credentials, local machine config.
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.token
+hosts.yml
+
+# Large local model artifacts.
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+*.pt
+*.pth

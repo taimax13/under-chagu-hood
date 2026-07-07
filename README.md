@@ -42,6 +42,7 @@ triton/
   mod4_reductions_lab.py        Row sum, row max, normalize, softmax
 
 docs/
+  chagu-common-protocol.md      Common tool/resource protocol sketch
   chagu_resource_management.md  Project frame and proposed roadmap
   gpu_broker_design.md          Broker concept and future work
   formula1_hardware_fit.md      Medium-style hardware-fit essay
@@ -49,6 +50,11 @@ docs/
   kernel_academy_full_map.md
   kernel_academy_mod4_notes.md
 ```
+
+The `docs/` folder contains proposal notes and course notes. They are not
+runtime outputs. If future experiments generate traces, benchmark tables, or
+model-run artifacts, keep them under an ignored local `outputs/` directory unless
+they are intentionally curated for publication.
 
 ## Quick Start: Ollama Broker
 
